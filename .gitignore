@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.bak-*
+*.log
+*_memlog.txt
+.venv/
+venv/

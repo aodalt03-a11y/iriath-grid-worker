@@ -1,0 +1,26 @@
+# --- Actually required to run master/main.py and worker/main.py ---
+cryptography>=39.0.0
+msgpack>=1.0
+aiosqlite>=0.19
+aiohttp>=3.9        # powers the master's web dashboard
+torch>=2.2          # the real training engine (GridTransformer, autograd, AdamW).
+                    # CPU-only wheel is fine for the 10m/50m presets on a laptop;
+                    # install a CUDA build (see https://pytorch.org/get-started/locally/)
+                    # on any worker with an NVIDIA GPU for a large speedup.
+numpy>=1.24         # dataset memmap/shuffling (common/datasets/token_dataset.py)
+
+# --- Optional, only needed for specific dataset-prep paths ---
+# tiktoken>=0.5      # scripts/prepare_dataset.py --tokenizer gpt2 (real BPE vocab)
+# datasets>=2.14     # scripts/prepare_dataset.py --hf-dataset <name> (Hugging Face sources)
+# pyarrow>=14.0      # scripts/prepare_dataset.py --format parquet
+
+# --- Referenced by dead/unused code paths (proto/iriath.proto,
+#     master/dataset/fragmenter.py's grpc streaming ingest). Not needed to
+#     run the actual master/worker training loop. Install only if you
+#     build out those pieces later. ---
+# grpcio>=1.50
+# grpcio-tools>=1.50
+# protobuf>=3.20
+# asyncpg>=0.27
+# fastapi>=0.95.0
+# uvicorn>=0.20.0

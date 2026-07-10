@@ -1,0 +1,11 @@
+IRIATH GRID - worker install
+============================
+
+1. Install dependencies (python3.10+ required):
+     pip install -r requirements.txt --break-system-packages   # or use a venv
+
+2. Start the worker (ask in the community/channel for the current master address):
+     python3 worker/main.py --masters <master-host>:<port>
+
+The worker will keep retrying until the master is reachable, and
+automatically re-registers if the master restarts.
