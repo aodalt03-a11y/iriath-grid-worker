@@ -1,5 +1,5 @@
 """Termux‑compatible benchmark – returns a dict"""
-import subprocess, re
+import re
 
 def run_benchmark():
     # CPU cores
@@ -7,7 +7,7 @@ def run_benchmark():
     try:
         with open('/proc/cpuinfo', 'r') as f:
             cpu_cores = sum(1 for line in f if line.startswith('processor'))
-    except:
+    except (OSError, ValueError, IndexError):
         pass
     # RAM
     ram_mb = 1024
@@ -18,7 +18,7 @@ def run_benchmark():
                     ram_kb = int(re.findall(r'\d+', line)[0])
                     ram_mb = ram_kb // 1024
                     break
-    except:
+    except (OSError, ValueError, IndexError):
         pass
     # Disk – safe default
     disk_mb = 4096

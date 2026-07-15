@@ -14,7 +14,6 @@ Design goals:
     hold "just the blocks", "just the entry", or "just the exit".
   - No Python-level manual backprop anywhere - autograd does the real work.
 """
-import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
