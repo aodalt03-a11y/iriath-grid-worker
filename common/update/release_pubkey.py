@@ -19,7 +19,7 @@ scripts/generate_release_keypair.py and override the path via
 --release-pubkey rather than trusting this one for anything that
 matters.
 """
-RELEASE_PUBLIC_KEY_HEX = "724154be12f9024eb13dd63ec0703841adb1f21ba1880fa82a970ad380d8f1b6"
+RELEASE_PUBLIC_KEY_HEX = "690cd89b0b4a4b95fe69905fb3d2639b60904d77e7d9f464e8b7e141cb81cee2"
 
 
 def load_release_public_key(path: str = None) -> bytes:
